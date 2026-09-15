@@ -2,6 +2,7 @@
 title:          "A Multimodal Large Model to Enhance Robot Understanding of Human Intentions for Accurate Human Robot Collaborative Manufacturing"
 date:           2025-09-01 00:01:00 +0800
 selected:       true
+selected_order: 4
 pub:            "IFAC-PapersOnLine"
 pub_date:       "2025"
 abstract: >-
