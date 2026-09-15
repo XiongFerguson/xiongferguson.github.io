@@ -3,6 +3,7 @@ title:          "D2M (design-to-manufacturing) by integrating digital twins and 
 date:           2026-01-01 00:02:00 +0800
 selected:       true
 selected_order: 3
+publication_order: 3
 pub:            "Digital Twin"
 pub_date:       "2026"
 abstract: >-

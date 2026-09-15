@@ -3,6 +3,7 @@ title:          "A Vision-Based Framework Integrating Attention and Action Cues 
 date:           2026-09-14 00:00:00 +0800
 selected:       true
 selected_order: 2
+publication_order: 1
 pub:            "arXiv preprint arXiv:2609.15232"
 pub_date:       "2026"
 abstract: >-

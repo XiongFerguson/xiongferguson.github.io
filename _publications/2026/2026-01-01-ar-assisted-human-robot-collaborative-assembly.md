@@ -3,6 +3,7 @@ title:          "Design and Evaluation of an AR-assisted Human-Robot Collaborati
 date:           2026-01-01 00:01:00 +0800
 selected:       true
 selected_order: 1
+publication_order: 2
 pub:            "2026 IEEE 22nd International Conference on Automation Science and Engineering (CASE)"
 pub_date:       "2026"
 pub_post:       "Accepted."
