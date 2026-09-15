@@ -4,6 +4,7 @@ date:           2026-01-01 00:02:00 +0800
 selected:       true
 selected_order: 3
 publication_order: 3
+archive_year:   "2025"
 pub:            "Digital Twin"
 pub_date:       "2026"
 abstract: >-
