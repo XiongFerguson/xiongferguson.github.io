@@ -17,6 +17,6 @@ authors:
   - S. Chen
   - D. Guo
 links:
-  arXiv: https://arxiv.org/html/2609.15232v1
-  PDF: https://arxiv.org/pdf/2609.15232v1
+  arXiv: https://arxiv.org/html/2609.15232v2
+  PDF: https://arxiv.org/pdf/2609.15232v2
 ---
