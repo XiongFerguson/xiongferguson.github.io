@@ -1,7 +1,10 @@
 ---
-layout: prompt
-title: 404 - Page Not Found
+layout: default
+title: Page not found
 ---
-<h1 class="mt-5">404</h1>
-<p class="lead">The requested page could not be found.</p>
-<p><a href="{{ '/' | relative_url }}">Go home</a></p>
+
+<section class="home-section error-page" aria-labelledby="error-title">
+    <h1 class="section-title" id="error-title">Page not found</h1>
+    <p>The requested page could not be found.</p>
+    <a class="site-text-link" href="{{ '/' | relative_url }}">Back to home <span aria-hidden="true">↗</span></a>
+</section>

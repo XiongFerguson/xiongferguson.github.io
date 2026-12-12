@@ -1,0 +1,27 @@
+<div class="home-hero__visual" data-hero-gallery role="region" aria-label="Research images" aria-roledescription="carousel">
+    <div id="hero-slides">
+        {% for slide in include.slides %}
+        <div class="home-hero__image home-hero__image--{{ slide.format }}" data-hero-slide data-hero-caption="{{ slide.caption | escape }}"
+            role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}"{% unless forloop.first %} hidden{% endunless %}>
+            <a class="image-viewer-trigger" href="{{ slide.image | relative_url }}" data-image-viewer
+                data-image-caption="{{ slide.caption | escape }}" aria-label="Enlarge: {{ slide.caption | escape }}">
+                <img src="{{ slide.image | relative_url }}" alt="{{ slide.alt | escape }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>
+                <span class="image-viewer-trigger__icon" aria-hidden="true"></span>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="home-hero__gallery-bar">
+        <p class="home-hero__caption" data-hero-current aria-live="polite" aria-atomic="true">{{ include.slides.first.caption }}</p>
+        <div class="home-hero__gallery-controls" data-hero-controls hidden>
+            <button class="home-hero__arrow" type="button" data-hero-step="-1" aria-label="Previous research image" aria-controls="hero-slides"><span aria-hidden="true">←</span></button>
+            <div class="home-hero__dots" role="group" aria-label="Choose a research image">
+                {% for slide in include.slides %}
+                <button type="button" data-hero-index="{{ forloop.index0 }}" aria-label="Show {{ slide.caption | escape }}" aria-controls="hero-slides"{% if forloop.first %} aria-current="true"{% endif %}></button>
+                {% endfor %}
+            </div>
+            <button class="home-hero__arrow" type="button" data-hero-step="1" aria-label="Next research image" aria-controls="hero-slides"><span aria-hidden="true">→</span></button>
+        </div>
+    </div>
+</div>
+<script src="{{ '/assets/js/hero-gallery.js' | relative_url }}" defer></script>

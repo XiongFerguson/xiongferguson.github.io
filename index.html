@@ -1,39 +1,127 @@
 ---
 layout: default
-title : Homepage
+title: Home
 navbar_title: Home
+full_width: true
+image_viewer: true
+stylesheets:
+  - /assets/css/home.css
+  - /assets/css/home-sections.css
+description: J. Xiong, research postgraduate at HKUST (Guangzhou), studying human–robot collaboration and human-centered manufacturing.
+hero_slides:
+  - image: /assets/images/covers/vision-based-cognitive-workload.png
+    caption: Human–robot collaborative assembly
+    alt: Research illustration of a human operator assembling a part alongside a robot arm
+    format: illustration
+  - image: /assets/images/covers/digital-twin-journal.jpg
+    caption: Digital twins in design-to-manufacturing
+    alt: Cover of the Digital Twin journal
+    format: cover
+  - image: /assets/images/covers/ifac-mim.jpg
+    caption: Robot understanding of human intention
+    alt: Cover of the IFAC-PapersOnLine proceedings
+    format: cover
 ---
 
-<div class="row">
-    <div class="col-lg-3 col-md-4">
-        {% include widgets/profile_card_mini.html %}
+{% assign profile = site.data.profile %}
+<section class="home-hero" aria-labelledby="home-title">
+    <div class="site-shell home-hero__layout">
+        <div class="home-hero__intro page-entrance">
+            <p class="home-hero__role">
+                {{ profile.positions[0].name }} <span aria-hidden="true">·</span> {{ profile.positions[1].name }}
+            </p>
+            <h1 id="home-title">{{ profile.primary_name }}</h1>
+            <p class="home-hero__statement">Human-centered robotics for manufacturing.</p>
+            <div class="home-hero__actions">
+                <a class="site-button site-button--primary" href="#research">View my research <span aria-hidden="true">↓</span></a>
+                {% if profile.email %}
+                <a class="site-button site-button--outline" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+                {% endif %}
+            </div>
+        </div>
+        {% include home/hero-gallery.html slides=page.hero_slides %}
     </div>
-    <div class="col-lg-9 col-md-8">
+</section>
 
-        {% include widgets/profile_card_bio_only.html %}
+{% include home/research.html %}
 
-        <!-- Debugging widgets -->
-        {% include widgets/debug_repo_name.html %}
-        {% include widgets/debug_url.html %}
-
-        {% if site.data.display.homepage.show_experience %}
-            {% include widgets/experience_card.html %}
-        {% endif %}
-
-        {% if site.data.display.homepage.show_news %}
-        {% assign count_news = site.news | size %}
-        {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-        {% endif %}
-        {% endif %}
-
-        {% if site.data.display.homepage.show_selected_publications %}
-        {% assign pubs = site.publications | where: "selected", true | sort: "selected_order" %}
-        {%
-        include widgets/publication_card.html
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-        %}
-        {% endif %}
+{% if site.data.display.homepage.show_news %}
+{% assign latest_news = site.news | sort: "date" | reverse %}
+{% if latest_news.size > 0 %}
+<section class="home-section" aria-labelledby="news-title">
+    <div class="site-shell">
+        <h2 class="section-title" id="news-title">Recent news</h2>
+        <ul class="home-news">
+            {% for news in latest_news limit:site.data.display.homepage.num_news %}
+            <li><time datetime="{{ news.date | date_to_xmlschema }}">{{ news.date | date: "%b %Y" }}</time> {{ news.content }}</li>
+            {% endfor %}
+        </ul>
     </div>
-</div>
+</section>
+{% endif %}
+{% endif %}
+
+{% if site.data.display.homepage.show_selected_publications %}
+{% assign publications = site.publications | where: "selected", true | sort: "selected_order" %}
+{% if publications.size > 0 %}
+<section class="home-section selected-work" id="selected-publications" aria-labelledby="selected-title">
+    <div class="site-shell">
+        <div class="selected-work__heading">
+            <h2 class="section-title" id="selected-title">Selected publications</h2>
+            <a class="site-text-link" href="{{ '/publications' | relative_url }}">All publications <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="selected-work__grid">
+            {% for paper in publications %}
+            <article class="selected-paper">
+                {% if paper.cover %}
+                <a class="selected-paper__image image-viewer-trigger{% if paper.cover contains 'vision-based-cognitive-workload' %} selected-paper__image--illustration{% endif %}"
+                    href="{{ paper.cover | relative_url }}" data-image-viewer data-image-caption="{{ paper.title | escape }}"
+                    data-image-alt="Figure or cover for {{ paper.title | escape }}" aria-label="Enlarge cover for {{ paper.title | escape }}">
+                    <img src="{{ paper.cover | relative_url }}" alt="" loading="lazy" decoding="async">
+                    <span class="image-viewer-trigger__icon" aria-hidden="true"></span>
+                </a>
+                {% endif %}
+                <div class="selected-paper__body">
+                    <p class="selected-paper__venue">
+                        {{ paper.pub_pre }} {{ paper.pub }}
+                        {% if paper.pub_post %} · {{ paper.pub_post }}{% endif %}
+                        {% unless paper.pub contains paper.pub_date %}{% if paper.pub_date %} · {{ paper.pub_date }}{% endif %}{% endunless %}
+                        {% if paper.published_online %} · Online <time datetime="{{ paper.published_online }}">{{ paper.published_online | date: "%-d %b %Y" }}</time>{% endif %}
+                        {% if paper.pub_last %} · {{ paper.pub_last }}{% endif %}
+                        {% if paper.semantic_scholar_id %}<span data-semantic-scholar-id="{{ paper.semantic_scholar_id | escape }}"></span>{% endif %}
+                    </p>
+                    <h3>{{ paper.title }}</h3>
+                    <p class="selected-paper__authors">{% include widgets/author_list.html authors=paper.authors %}</p>
+                    {% if paper.links %}
+                    <div class="paper-links">
+                        {% for link in paper.links %}
+                            {% assign link_url = link[1].url | default: link[1] %}
+                            {% assign link_target = link[1].target | default: "_blank" %}
+                            <a href="{{ link_url | escape }}" target="{{ link_target | escape }}"{% if link_target == "_blank" %} rel="noopener noreferrer"{% endif %} aria-label="{{ link[0] | escape }} · {{ paper.title | escape }}">{{ link[0] }} <span aria-hidden="true">↗</span></a>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endif %}
+
+{% if site.data.display.homepage.show_experience %}
+    {% include home/background.html %}
+{% endif %}
+
+{% if profile.email %}
+<section class="home-contact" id="contact" aria-labelledby="contact-title">
+    <div class="site-shell home-contact__layout">
+        <div>
+            <h2 class="section-title" id="contact-title">Get in touch</h2>
+            <p>I welcome conversations about research and collaboration.</p>
+        </div>
+        <a class="site-button site-button--primary" href="mailto:{{ profile.email | encode_email }}">{{ profile.email | replace: "@", " (at) " }} <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
+{% endif %}

@@ -1,0 +1,77 @@
+<section class="home-section about-section" id="about" aria-labelledby="about-title">
+    <div class="site-shell about-layout">
+        <div>
+            <p class="section-kicker">About</p>
+            <h2 class="section-title" id="about-title">People at the center of manufacturing</h2>
+        </div>
+        <div class="about-copy">
+            {{ site.data.profile.short_bio }}
+        </div>
+    </div>
+</section>
+
+<section class="home-section research-section" id="research" aria-labelledby="research-title">
+    <div class="site-shell">
+        <h2 class="section-title" id="research-title">Research interests</h2>
+        {% assign publications_path = '/publications' | relative_url %}
+        <ul class="research-topics" role="list">
+            <li class="research-topic">
+                <div class="research-topic__intro">
+                    <h3>Human–robot collaboration</h3>
+                    <p>I design and evaluate collaborative assembly systems that support both efficiency and worker well-being.</p>
+                </div>
+                {% assign assembly_paper = site.publications | where_exp: 'paper', "paper.id contains '/ar-assisted-human-robot-collaborative-assembly'" | first %}
+                {% if assembly_paper %}
+                <details class="research-topic__related">
+                    <summary aria-label="Related work on human–robot collaboration">
+                        Related work <span class="research-topic__icon" aria-hidden="true"></span>
+                    </summary>
+                    <ul class="research-topic__papers" role="list">
+                        <li><a href="{{ publications_path }}#publication-{{ assembly_paper.id | slugify }}">AR-assisted collaborative assembly</a></li>
+                    </ul>
+                </details>
+                {% endif %}
+            </li>
+            <li class="research-topic">
+                <div class="research-topic__intro">
+                    <h3>Operator workload and human factors</h3>
+                    <p>I study attention, action and physiological states to understand cognitive workload during collaborative assembly.</p>
+                </div>
+                {% assign workload_paper = site.publications | where_exp: 'paper', "paper.id contains '/vision-based-cognitive-workload-assessment'" | first %}
+                {% if workload_paper %}
+                <details class="research-topic__related">
+                    <summary aria-label="Related work on operator workload and human factors">
+                        Related work <span class="research-topic__icon" aria-hidden="true"></span>
+                    </summary>
+                    <ul class="research-topic__papers" role="list">
+                        <li><a href="{{ publications_path }}#publication-{{ workload_paper.id | slugify }}">Vision-based cognitive workload assessment</a></li>
+                    </ul>
+                </details>
+                {% endif %}
+            </li>
+            <li class="research-topic">
+                <div class="research-topic__intro">
+                    <h3>Intelligent manufacturing</h3>
+                    <p>I explore digital twins and large language models for connecting design to manufacturing and helping robots interpret human intentions.</p>
+                </div>
+                {% assign digital_twins_paper = site.publications | where_exp: 'paper', "paper.id contains '/d2m-digital-twins-large-language-models'" | first %}
+                {% assign human_intentions_paper = site.publications | where_exp: 'paper', "paper.id contains '/multimodal-large-model-human-intentions'" | first %}
+                {% if digital_twins_paper or human_intentions_paper %}
+                <details class="research-topic__related">
+                    <summary aria-label="Related work on intelligent manufacturing">
+                        Related work <span class="research-topic__icon" aria-hidden="true"></span>
+                    </summary>
+                    <ul class="research-topic__papers" role="list">
+                        {% if digital_twins_paper %}
+                        <li><a href="{{ publications_path }}#publication-{{ digital_twins_paper.id | slugify }}">Design-to-manufacturing with digital twins and LLMs</a></li>
+                        {% endif %}
+                        {% if human_intentions_paper %}
+                        <li><a href="{{ publications_path }}#publication-{{ human_intentions_paper.id | slugify }}">Multimodal modeling of human intentions</a></li>
+                        {% endif %}
+                    </ul>
+                </details>
+                {% endif %}
+            </li>
+        </ul>
+    </div>
+</section>

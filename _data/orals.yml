@@ -1,0 +1,35 @@
+- id: industrial-big-data-2026
+  title: CMES Annual Meeting on Industrial Big Data and Intelligent Systems
+  subtitle: 9th Conference on Big Data-Driven Intelligent Manufacturing
+  subtitle_zh: 中国机械工程学会工业大数据与智能系统分会学术年会暨第九届大数据驱动的智能制造学术会议
+  date: July 17–19, 2026
+  co_host: Southeast University and the CMES Industrial Big Data and Intelligent Systems Institution
+  location: Nanjing, China
+  watermark: /assets/images/orals/cmes-logo.png
+  links:
+    - label: CMES announcement
+      url: https://www.cmes.org/hdyg/87a18d562c344e2eaa49eeae9872f53c.html
+    - label: Southeast University report
+      url: https://me.seu.edu.cn/2026/0820/c55288a579897/page.htm
+  image:
+    path: /assets/images/orals/industrial-big-data.webp
+    alt: Illustration of a presenter at an industrial big data conference
+    caption: Illustration
+
+- id: ieee-case-2026
+  title: 2026 IEEE 22nd International Conference on Automation Science and Engineering (CASE)
+  date: Thursday, August 20, 2026
+  time: 11:10–11:30 (local time)
+  location: Shenyang, China
+  co_host: Northeastern University and IEEE Robotics and Automation Society
+  watermark: /assets/images/orals/ieee-ras-logo.png
+  links:
+    - label: Conference website
+      url: https://2026.ieeecase.org/
+    - label: Program · ThAT7.3
+      url: https://ras.papercept.net/conferences/scripts/rtf/CASE26_ContentListWeb_4.html#that7_03
+  publication_slug: ar-assisted-human-robot-collaborative-assembly
+  image:
+    path: /assets/images/orals/ieee-case-2026.webp
+    alt: Illustration of a presenter at an automation and engineering conference
+    caption: Illustration

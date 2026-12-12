@@ -1,6 +1,19 @@
 pages:
-# NOTE: `name` must match the page's `navbar_title` front matter field so the active page is highlighted.
-- name: Home
-  url: /
+- name: About
+  url: /#about
+  section: about
+- name: Research
+  url: /#research
+  section: research
+- name: Background
+  url: /#background
+  section: background
+  requires_experience: true
 - name: Publications
   url: /publications
+- name: Orals
+  url: /orals
+- name: Contact
+  url: /#contact
+  section: contact
+  requires_email: true

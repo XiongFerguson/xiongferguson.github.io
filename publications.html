@@ -1,33 +1,82 @@
 ---
 layout: default
-title : Publications
+title: Publications
 navbar_title: Publications
-body_attr: >-
-  data-spy="scroll" data-target="#navbar-year" data-offset="100"
+stylesheet: /assets/css/publications.css
+image_viewer: true
 ---
 
 {% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by_exp: "item", "item.archive_year | default: item.pub_date" %}
+{% assign needs_cover_fallback = false %}
 
-<div class="row">
-    <div class="col-12 col-lg-10">
+<div class="publication-archive">
+    <header class="publication-archive-header page-entrance">
+        <h1>{{ page.title }}</h1>
+    </header>
+
+    <nav class="publication-year-nav page-entrance page-entrance--rise" aria-label="Publications by year">
+        <ul>
+            {% for year in pubs_by_year %}
+            <li><a href="#year-{{ year.name | slugify }}">{{ year.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </nav>
+
+    <div class="publication-archive-entries page-entrance page-entrance--rise">
         {% for year in pubs_by_year %}
         {% assign year_publications = year.items | sort: "publication_order" %}
-        {% assign num_papers = year.items | size %}
-        <h2 class="pt-4" id="year-{{ year.name }}">{{ year.name }}</h2>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        {% assign year_id = year.name | slugify | prepend: "year-" %}
+        <section class="publication-year" aria-labelledby="{{ year_id }}">
+            <h2 id="{{ year_id }}">{{ year.name }}</h2>
+
             {% for item in year_publications %}
-                {% include widgets/publication_item.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
+            {% assign item_id = item.id | slugify | prepend: "publication-" %}
+            <article class="publication-entry" aria-labelledby="{{ item_id }}">
+                <div class="publication-entry-cover">
+                    {% if item.cover %}
+                    <a class="image-viewer-trigger" href="{{ item.cover | relative_url }}" data-image-viewer data-image-caption="{{ item.title | escape }}" aria-label="Enlarge cover for {{ item.title | escape }}">
+                        <img src="{{ item.cover | relative_url }}" alt="{{ item.cover_alt | escape }}" loading="lazy" decoding="async">
+                        <span class="image-viewer-trigger__icon" aria-hidden="true"></span>
+                    </a>
+                    {% else %}
+                    {% assign needs_cover_fallback = true %}
+                    <svg class="bubble-visual-hash" data-bubble-visual-hash="{{ item.id | escape }}" viewBox="0 0 300 200" aria-hidden="true"></svg>
+                    {% endif %}
+                </div>
+
+                <div class="publication-entry-text">
+                    <h3 id="{{ item_id }}">{{ item.title }}</h3>
+                    <p class="publication-entry-authors">{% include widgets/author_list.html authors=item.authors %}</p>
+                    <p class="publication-entry-venue">
+                        {{ item.pub_pre }} <cite>{{ item.pub }}</cite> {{ item.pub_post }}
+                        {% if item.pub_date %}<span class="publication-entry-date"><span aria-hidden="true">·</span> {{ item.pub_date }}</span>{% endif %}
+                        {% if item.pub_pages %}<span class="publication-entry-date"><span aria-hidden="true">·</span> pp. {{ item.pub_pages }}</span>{% endif %}
+                        {% if item.published_online %}<span class="publication-entry-date"><span aria-hidden="true">·</span> Published online <time datetime="{{ item.published_online }}">{{ item.published_online | date: "%-d %b %Y" }}</time></span>{% endif %}
+                        {{ item.pub_last }}
+                        {% if item.semantic_scholar_id %}<span data-semantic-scholar-id="{{ item.semantic_scholar_id | escape }}"></span>{% endif %}
+                    </p>
+                    {% if item.abstract %}<p class="publication-entry-abstract">{{ item.abstract }}</p>{% endif %}
+
+                    {% if item.links.size > 0 %}
+                    <ul class="publication-entry-links">
+                        {% for link in item.links %}
+                        {% assign link_url = link[1].url | default: link[1] %}
+                        {% assign link_target = link[1].target %}
+                        {% unless link[1].url %}{% assign link_target = "_blank" %}{% endunless %}
+                        <li>
+                            <a href="{{ link_url | escape }}" {% if link_target %}target="{{ link_target | escape }}"{% endif %} {% if link_target == '_blank' %}rel="noopener noreferrer"{% endif %} aria-label="{{ link[0] | escape }} · {{ item.title | escape }}">
+                                {{ link[0] }} <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+            </article>
             {% endfor %}
-        </div>
+        </section>
         {% endfor %}
     </div>
-
-    <div class="col-2 d-none d-lg-block">
-        <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 80px">
-            {% for year in pubs_by_year %}
-            <a class="nav-link d-block" href="#year-{{ year.name }}">{{ year.name }}</a>
-            {% endfor %}
-        </div>
-    </div>
-
 </div>
+
+{% if needs_cover_fallback %}<script src="{{ '/assets/js/bubble_visual_hash.js' | relative_url }}" defer></script>{% endif %}

@@ -1,0 +1,66 @@
+---
+layout: default
+title: Orals
+navbar_title: Orals
+description: Conference oral presentations by J. Xiong.
+stylesheet: /assets/css/orals.css
+image_viewer: true
+---
+
+<div class="orals-page">
+    <header class="orals-header page-entrance">
+        <h1 class="section-title">{{ page.title }}</h1>
+    </header>
+
+    <div class="orals-grid page-entrance page-entrance--rise">
+        {% for event in site.data.orals %}
+        <article class="oral-card" aria-labelledby="oral-{{ event.id }}">
+            {% if event.image.path %}
+            <figure class="oral-card__figure">
+                {%- capture image_viewer_caption -%}
+                    {%- if event.image.caption -%}{{ event.image.caption }} · {% endif -%}{{ event.title }}
+                {%- endcapture -%}
+                <a class="image-viewer-trigger oral-card__image" href="{{ event.image.path | relative_url }}" data-image-viewer
+                    data-image-caption="{{ image_viewer_caption | escape }}" aria-label="Enlarge image for {{ event.title | escape }}">
+                    <img src="{{ event.image.path | relative_url }}" alt="{{ event.image.alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async">
+                    <span class="image-viewer-trigger__icon" aria-hidden="true"></span>
+                </a>
+                {% if event.image.caption %}<figcaption>{{ event.image.caption | escape }}</figcaption>{% endif %}
+            </figure>
+            {% endif %}
+
+            <div class="oral-card__content">
+                {% if event.watermark %}
+                <img class="oral-card__watermark" src="{{ event.watermark | relative_url }}" alt="" aria-hidden="true" decoding="async">
+                {% endif %}
+                <p class="oral-card__date">{{ event.date | escape }}{% if event.time %} <span aria-hidden="true">·</span> {{ event.time | escape }}{% endif %}</p>
+                <h2 id="oral-{{ event.id }}">{{ event.title | escape }}</h2>
+                {% if event.subtitle %}<p class="oral-card__subtitle">{{ event.subtitle | escape }}</p>{% endif %}
+                {% if event.subtitle_zh %}<p class="oral-card__subtitle oral-card__subtitle--translation" lang="zh-Hans">{{ event.subtitle_zh | escape }}</p>{% endif %}
+
+                <p class="oral-card__location">
+                    {% if event.venue %}{{ event.venue | escape }}<br>{% endif %}
+                    {{ event.location | escape }}
+                </p>
+                {% if event.co_host %}<p class="oral-card__co-host">Co-hosted by {{ event.co_host | escape }}</p>{% endif %}
+
+                {% assign related_publication = nil %}
+                {% if event.publication_slug %}
+                    {% assign publication_path = '/' | append: event.publication_slug %}
+                    {% assign related_publication = site.publications | where_exp: 'paper', 'paper.id contains publication_path' | first %}
+                {% endif %}
+                {% if event.links or related_publication %}
+                <ul class="oral-card__links" role="list">
+                    {% for link in event.links %}
+                    <li><a href="{{ link.url | escape }}" class="site-text-link">{{ link.label | escape }} <span aria-hidden="true">↗</span></a></li>
+                    {% endfor %}
+                    {% if related_publication %}
+                    <li><a href="{{ '/publications' | relative_url }}#publication-{{ related_publication.id | slugify }}" class="site-text-link">Related publication <span aria-hidden="true">↗</span></a></li>
+                    {% endif %}
+                </ul>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</div>

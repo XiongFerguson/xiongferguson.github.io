@@ -1,0 +1,71 @@
+{% assign background_profile = site.data.profile %}
+<section class="home-section background-section" id="background" aria-labelledby="background-title">
+    <div class="site-shell">
+        <h2 class="section-title" id="background-title">Background</h2>
+        <div class="background-layout">
+            {% if background_profile.education %}
+            <div class="background-group">
+                <h3>Education</h3>
+                <ul class="background-list" role="list">
+                    {% for item in background_profile.education %}
+                    <li class="background-entry">
+                        {% if item.logo %}
+                        <img class="background-logo" src="{{ item.logo | relative_url }}" alt="" width="40" height="40" loading="lazy" decoding="async">
+                        {% endif %}
+                        <div>
+                            <p class="background-entry-name">
+                                {% if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}
+                            </p>
+                            {% if item.position or item.dept %}
+                            <p class="background-entry-detail">
+                                {{ item.position }}{% if item.position and item.dept %}, {% endif %}{{ item.dept }}
+                            </p>
+                            {% endif %}
+                        </div>
+                        {% if item.date %}<span class="background-date">{{ item.date }}</span>{% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if background_profile.experience or background_profile.awards %}
+            <div class="background-side">
+                {% if background_profile.experience %}
+                <div class="background-group">
+                    <h3>Industry experience</h3>
+                    <ul class="background-list" role="list">
+                        {% for item in background_profile.experience %}
+                        <li class="background-entry">
+                            {% if item.logo %}
+                            <img class="background-logo" src="{{ item.logo | relative_url }}" alt="" width="40" height="40" loading="lazy" decoding="async">
+                            {% endif %}
+                            <div>
+                                <p class="background-entry-name">{{ item.name }}</p>
+                                {% if item.position %}<p class="background-entry-detail">{{ item.position }}</p>{% endif %}
+                            </div>
+                            {% if item.date %}<span class="background-date">{{ item.date }}</span>{% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if background_profile.awards %}
+                <div class="background-group">
+                    <h3>Honors &amp; awards</h3>
+                    <ul class="background-list background-awards" role="list">
+                        {% for item in background_profile.awards %}
+                        <li>
+                            <span>{{ item.name }}</span>
+                            {% if item.date %}<span class="background-date">{{ item.date }}</span>{% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

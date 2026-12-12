@@ -1,0 +1,157 @@
+.image-viewer-trigger {
+    position: relative;
+    display: block;
+    cursor: zoom-in;
+}
+
+.image-viewer-trigger:focus-visible {
+    outline-offset: -3px;
+}
+
+.image-viewer-trigger__icon {
+    position: absolute;
+    z-index: 2;
+    inset-inline-end: .65rem;
+    inset-block-end: .65rem;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--navy);
+    box-shadow: 0 2px 8px rgb(0 51 102 / 16%);
+    pointer-events: none;
+    transition: transform .18s ease, color .18s ease, background-color .18s ease, border-color .18s ease;
+}
+
+.image-viewer-trigger__icon::before,
+.image-viewer-trigger__icon::after {
+    content: "";
+    position: absolute;
+}
+
+.image-viewer-trigger__icon::before {
+    inline-size: .74rem;
+    block-size: .74rem;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    transform: translate(-.1rem, -.12rem);
+}
+
+.image-viewer-trigger__icon::after {
+    inline-size: .45rem;
+    block-size: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: translate(.29rem, .28rem) rotate(45deg);
+}
+
+.image-viewer-trigger:is(:hover, :focus-visible) .image-viewer-trigger__icon {
+    transform: scale(1.1);
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--surface);
+}
+
+html:has(.image-viewer[open]) {
+    overflow: hidden;
+}
+
+.image-viewer {
+    max-inline-size: min(75rem, calc(100% - 1.5rem));
+    max-block-size: calc(100dvh - 1.5rem);
+    padding: 3.45rem clamp(.55rem, 1.8vw, 1rem) .8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: .65rem;
+    background: var(--surface);
+    color: var(--ink);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.image-viewer:not([open]) {
+    display: none;
+}
+
+.image-viewer::backdrop {
+    background: rgb(0 51 102 / 75%);
+}
+
+.image-viewer__close {
+    position: absolute;
+    inset-block-start: .35rem;
+    inset-inline-end: .55rem;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--navy);
+    font: 400 1.8rem/1 var(--font-body);
+    cursor: pointer;
+}
+
+.image-viewer__close:is(:hover, :focus-visible) {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--surface);
+}
+
+.image-viewer__frame {
+    margin: 0;
+}
+
+.image-viewer__image {
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 100%;
+    max-block-size: min(48rem, 70dvh);
+    margin-inline: auto;
+    border-radius: .24rem;
+    object-fit: contain;
+}
+
+.image-viewer__caption {
+    max-inline-size: 65ch;
+    margin: .75rem auto 0;
+    color: var(--muted);
+    text-align: center;
+    font-size: .9rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .image-viewer[open] {
+        animation: image-viewer-in .2s ease-out both;
+    }
+
+    .image-viewer[open]::backdrop {
+        animation: image-backdrop-in .2s ease-out both;
+    }
+
+    @keyframes image-viewer-in {
+        from { opacity: 0; transform: scale(.97); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes image-backdrop-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image-viewer-trigger__icon {
+        transition: none;
+    }
+
+    .image-viewer-trigger:is(:hover, :focus-visible) .image-viewer-trigger__icon {
+        transform: none;
+    }
+}
