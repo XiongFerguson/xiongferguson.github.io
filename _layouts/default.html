@@ -6,7 +6,8 @@
     <title>{% if page.navbar_title == "Home" %}{{ site.data.profile.primary_name }} · Personal Academic Homepage{% else %}{{ page.title }} · {{ site.data.profile.navbar_name }}{% endif %}</title>
     {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
     <meta name="theme-color" content="#ffffff">
-    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    <link rel="preconnect" href="https://db.onlinewebfonts.com" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=webfonts">
     {% if page.image_viewer %}<link rel="stylesheet" href="{{ '/assets/css/image-viewer.css' | relative_url }}">{% endif %}
     {% if page.stylesheet %}<link rel="stylesheet" href="{{ page.stylesheet | relative_url }}">{% endif %}
     {% for stylesheet in page.stylesheets %}

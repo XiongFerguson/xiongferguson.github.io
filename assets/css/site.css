@@ -1,6 +1,20 @@
+/* Keep installed faces first. Group the hosted faces by their actual weight
+   so browsers don't synthesize a second layer of bold on the display font. */
 @font-face {
     font-family: "Harding Text Web";
-    src: local("HardingTextWeb-Bold"), local("Harding Text Web Bold Regular");
+    src: local("HardingTextWeb-Regular"), local("Harding Text Web Regular Regular"),
+         url("https://db.onlinewebfonts.com/t/7732caef9ed946f7916b3f650e8837c2.woff2") format("woff2"),
+         url("https://db.onlinewebfonts.com/t/7732caef9ed946f7916b3f650e8837c2.woff") format("woff");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Harding Text Web";
+    src: local("HardingTextWeb-Bold"), local("Harding Text Web Bold Regular"),
+         url("https://db.onlinewebfonts.com/t/b9f30d2f67a2115cbb54208678b9ac66.woff2") format("woff2"),
+         url("https://db.onlinewebfonts.com/t/b9f30d2f67a2115cbb54208678b9ac66.woff") format("woff");
     font-style: normal;
     font-weight: 700;
     font-display: swap;
@@ -8,7 +22,9 @@
 
 @font-face {
     font-family: "DIN Next LT Pro";
-    src: local("DINNextLTPro-Regular"), local("DIN Next LT Pro Regular");
+    src: local("DINNextLTPro-Regular"), local("DIN Next LT Pro Regular"),
+         url("https://db.onlinewebfonts.com/t/93a467f70a3e7b27a9b52a686f351dbe.woff2") format("woff2"),
+         url("https://db.onlinewebfonts.com/t/93a467f70a3e7b27a9b52a686f351dbe.woff") format("woff");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
@@ -16,7 +32,9 @@
 
 @font-face {
     font-family: "DIN Next LT Pro";
-    src: local("DINNextLTPro-Medium"), local("DIN Next LT Pro Medium");
+    src: local("DINNextLTPro-Medium"), local("DIN Next LT Pro Medium"),
+         url("https://db.onlinewebfonts.com/t/210d3faed34546b2e1d26bf0e0b847e7.woff2") format("woff2"),
+         url("https://db.onlinewebfonts.com/t/210d3faed34546b2e1d26bf0e0b847e7.woff") format("woff");
     font-style: normal;
     font-weight: 500;
     font-display: swap;
@@ -24,7 +42,9 @@
 
 @font-face {
     font-family: "DIN Next LT Pro";
-    src: local("DINNextLTPro-Bold"), local("DIN Next LT Pro Bold");
+    src: local("DINNextLTPro-Bold"), local("DIN Next LT Pro Bold"),
+         url("https://db.onlinewebfonts.com/t/3a88649e176a40a6d80b395ca0ae430d.woff2") format("woff2"),
+         url("https://db.onlinewebfonts.com/t/3a88649e176a40a6d80b395ca0ae430d.woff") format("woff");
     font-style: normal;
     font-weight: 700;
     font-display: swap;
@@ -50,7 +70,7 @@
     --accent: #2b6297;
     --accent-strong: var(--navy);
     --font-body: "DIN Next LT Pro", Arial, sans-serif;
-    --font-display: "Harding Text Web", var(--font-body);
+    --font-display: "Harding Text Web", Georgia, "Times New Roman", serif;
     --site-header-height: 4.5rem;
     --site-gutter: clamp(1.25rem, 3.5vw, 2rem);
 }
